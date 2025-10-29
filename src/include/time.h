@@ -12,6 +12,8 @@ struct timespec {
     long tv_nsec;
 };
 
+unsigned int nanosleep(const struct timespec *req, struct timespec *rem);
+
 #ifdef __cplusplus
 }
 #endif
