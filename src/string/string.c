@@ -17,10 +17,10 @@ char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
 	int i = 0;
-	for (i = 0; i < len && source[i] != '\0'; i++) {
+	for (i = 0; i < (int)len && source[i] != '\0'; i++) {
 		destination[i] = source[i];
 	}
-	for (int j = i; j < len; j++) {
+	for (int j = i; j < (int)len; j++) {
 		destination[j] = '\0';
 	}
 	return destination;
@@ -49,7 +49,7 @@ char *strncat(char *destination, const char *source, size_t len)
 		dest_len++;
 	}
 	int i = 0;
-	for (i = 0; i < len && source[i] != '\0'; i++) {
+	for (i = 0; i < (int)len && source[i] != '\0'; i++) {
 		destination[dest_len + i] = source[i];
 	}
 	destination[dest_len + i] = '\0';
@@ -72,7 +72,7 @@ int strcmp(const char *str1, const char *str2)
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	for (int i = 0; (str1[i] != '\0' || str2[i] != '\0') && i < len; i++) {
+	for (int i = 0; (str1[i] != '\0' || str2[i] != '\0') && i < (int)len; i++) {
 		if (str1[i] < str2[i]) {
 			return -1;
 		} else if (str1[i] > str2[i]) {
