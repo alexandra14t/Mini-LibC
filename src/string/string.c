@@ -31,7 +31,7 @@ char *strcat(char *destination, const char *source)
 	/* TODO: Implement strcat(). */
 	int dest_len = 0;
 	while (destination[dest_len] != '\0') {
-		dest_len ++;
+		dest_len++;
 	}
 	int i = 0;
 	for (i = 0; source[i] != '\0'; i++) {
@@ -46,7 +46,7 @@ char *strncat(char *destination, const char *source, size_t len)
 	/* TODO: Implement strncat(). */
 	int dest_len = 0;
 	while (destination[dest_len] != '\0') {
-		dest_len ++;
+		dest_len++;
 	}
 	int i = 0;
 	for (i = 0; i < len && source[i] != '\0'; i++) {
