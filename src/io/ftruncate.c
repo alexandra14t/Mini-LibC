@@ -7,5 +7,10 @@
 int ftruncate(int fd, off_t length)
 {
 	/* TODO: Implement ftruncate(). */
+	int result = syscall(__NR_ftruncate, fd, length);
+	if (result >= 0) {
+		return result;
+	}
+	errno = -result;
 	return -1;
 }
