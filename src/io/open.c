@@ -8,5 +8,17 @@
 int open(const char *filename, int flags, ...)
 {
 	/* TODO: Implement open system call. */
+	mode_t mode = 0;
+	if (flags & O_CREAT) {
+		va_list args;
+		va_start(args, flags);
+		mode = va_arg(args, mode_t);
+		va_end(args);
+	}
+	int result = syscall(__NR_open, filename, flags, mode);
+	if (result >= 0) {
+		return result;
+	}
+	errno = -result;
 	return -1;
 }

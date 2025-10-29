@@ -8,5 +8,10 @@
 int close(int fd)
 {
 	/* TODO: Implement close(). */
+	int result = syscall(__NR_close, fd);
+	if (result >= 0) {
+		return result;
+	}
+	errno = -result;
 	return -1;
 }
